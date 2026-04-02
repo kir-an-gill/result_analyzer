@@ -1,0 +1,41 @@
+# SQLite. Paths are relative to the Rails root. The `storage/` directory is
+# created by `bin/setup` so SQLite files are writable without extra permissions.
+#
+default: &default
+  adapter: sqlite3
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  timeout: 5000
+
+development:
+  primary:
+    <<: *default
+    database: storage/development.sqlite3
+  queue:
+    <<: *default
+    database: storage/development_queue.sqlite3
+    # Queue DB only loads db/queue_schema.rb (not app migrations from db/migrate).
+    migrations_paths: []
+
+# Test uses only the primary DB (no Solid Queue DB — jobs use the :test adapter).
+test:
+  primary:
+    <<: *default
+    database: storage/test.sqlite3
+
+# Production: separate SQLite files per role; schemas are db/schema.rb and db/*_schema.rb.
+production:
+  primary:
+    <<: *default
+    database: storage/production.sqlite3
+  cache:
+    <<: *default
+    database: storage/production_cache.sqlite3
+    migrations_paths: []
+  queue:
+    <<: *default
+    database: storage/production_queue.sqlite3
+    migrations_paths: []
+  cable:
+    <<: *default
+    database: storage/production_cable.sqlite3
+    migrations_paths: []

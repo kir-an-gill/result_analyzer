@@ -1,0 +1,4 @@
+#!/usr/bin/env ruby
+# Run Solid Queue supervisor inside Puma so recurring tasks (e.g. daily/monthly jobs) execute locally.
+ENV["SOLID_QUEUE_IN_PUMA"] = "1"
+exec "./bin/rails", "server", *ARGV
